@@ -8,6 +8,9 @@ hyprlauncher
 hyprlock
 hypridle
 hyprpolkitagent
+greetd
+greetd-regreet
+cage
 zsh
 zsh-autosuggestions
 zsh-completions
