@@ -2,7 +2,7 @@
 
 `dots/` is the user's deployment scripts and dotfiles for an Arch Linux machine. Paths in this file are relative to `dots/`, the folder containing this file.
 
-The machine `dots/` is installed and deployed on is running the latest version of Arch Linux, freshly installed with `archinstall`. Its in-depth configuration is detailed in `CONFIGURATION.md`.
+The machine `dots/` is installed and deployed on is running the latest version of Arch Linux, freshly installed with `archinstall`. Its in-depth configuration is detailed in @CONFIGURATION.md
 
 # Scope
 
@@ -11,7 +11,7 @@ The project is not complete or stable yet, so keep every change aimed at that on
 - Do not write migration or cleanup code for machines set up with an earlier version, and do not add notes on how an existing machine would pick up a change
 - Assume one user and one run at a time, do not add multi-user handling or guards against concurrent runs
 
-# Layout
+# Structure
 
 ```
 .
@@ -25,15 +25,15 @@ The project is not complete or stable yet, so keep every change aimed at that on
 │   ├── usr/          # System files copied over to /usr/ by lib/system.sh
 │   └── home/user/    # User files linked into $HOME by lib/config.sh
 │       └── .config/  # User configs deployed to ~/.config/ by lib/config.sh
-├── skills/           # Agentic skills for this project
+├── skills/           # Agent skills for this project
 └── widgets/          # Styled widgets matching a shared theme
 ```
 
 # Security
 
-Security comes before convenience. When a choice trades one for the other (autologin, skipping a password, looser permissions, fewer prompts), implement the secure option and mention the convenient option separately: what it changes and what its security cost is. Apply it only after and if the user decides to switch to it.
+Security comes before convenience. When a choice trades one for the other (autologin, skipping a password, looser permissions, fewer prompts), implement the secure option and mention the convenient option separately: what it changes and what its security cost is. Apply it only after and if the user decides a switch to it.
 
-Changes to how the user authenticates, to what can capture input or the screen, need the user's approval before they are implemented. First audit the change: check its claims against both the source and the documentation, and test its failure modes in the container. Then present the audit and the proposed diff. Prefer designs that fail closed: a failure should end at a password prompt, never at an open shell or an unlocked session.
+Changes to how the user authenticates, to what can capture input or the screen, need the user's approval before they are implemented. First audit the change: check its claims against both the source and the documentation, and test its failure modes in a container. Prefer designs that fail closed: a failure should end at a password prompt, never at an open shell or an unlocked session.
 
 # Follow upstream
 
@@ -47,7 +47,7 @@ If you think a departure from the recommended setup would be better, implement t
 
 Reasoning alone is not verification: test behavior in a throwaway `archlinux:latest` container.
 
-Test everything the container can show. For what it cannot, say so and give the user a short manual check to run on the real machine.
+Test everything the container can show. For what it cannot, say so and give the user a short manual check to run on the real machine. Stop and wait for the user to send the tests' results back.
 
 Interactive behavior (key bindings, completion, widgets) needs a terminal. Test it with tmux inside the container: `tmux send-keys` for input, then `tmux capture-pane -p` to read the screen.
 
@@ -58,13 +58,13 @@ Label everything you create with `--label dots-test`. When the task is done, rem
 The most common failure is confident output that was never executed:
 - Read the code you are changing before you change it
 - When you state a fact about the codebase, cite the file and line you read it from
-- Back claims about how a tool behaves with its documentation for the shipped version, or with a test
+- Back claims about how a tool behaves with its documentation for the shipped version or with a test
 - Say plainly what you did not verify: "The logic is sound but I haven't run it" is useful; silence is not
 - Never claim something works because it should
 
 # Reading documentation
 
-wiki.archlinux.org answers automated fetches with a bot check; instead read Arch Wiki pages from the `arch-wiki-docs` package in a container. That copy is a snapshot and its package version is its date. Cite that date. If a detail might have changed since, ask the user to save the live page.
+wiki.archlinux.org answers automated fetches with a bot check; instead read Arch Wiki pages from the `arch-wiki-docs` package in a container. If a detail might have changed since, ask the user to save the live page. Stop and wait for the user to download the page.
 
 man.archlinux.org serves man pages for the versions in the repositories, shows the package version on each page, and can be fetched directly.
 
@@ -72,4 +72,4 @@ Other docs (upstream sites, GitHub, freedesktop specs) can be fetched directly. 
 
 # When something here can't be done
 
-If a rule cannot be followed in your environment, do not skip it silently. Do what you can, say what you could not, and finish the rest of the task unless you consider that it can heavily change what you build. Save questions and approval requests for the end of your work, unless the answer would change what you build.
+If a rule cannot be followed in your environment, do not skip it silently. Do what you can, say what you could not, and finish the rest of the task unless you consider that it can heavily change what you build. Stop for questions and approval requests especially if the answer would change what you build.
