@@ -1,11 +1,13 @@
 # Context
 
-Dotfiles and deployment scripts for a machine running the latest Arch Linux, freshly installed with `archinstall`. Its in-depth configuration is listed in @CONFIGURATION.md.
+`dots/` is the user's deployment scripts and dotfiles for an Arch Linux machine. Paths in this file are relative to `dots/`, the folder containing this file.
+
+The machine `dots/` is installed and deployed on is running the latest version of Arch Linux, freshly installed with `archinstall`. Its in-depth configuration is detailed in `CONFIGURATION.md`.
 
 # Scope
 
 The project is not complete or stable yet, so keep every change aimed at that one target:
-- Target a fresh `archinstall` and the current version of this repo only
+- Target a fresh `archinstall` and the current version of this project only
 - Do not write migration or cleanup code for machines set up with an earlier version, and do not add notes on how an existing machine would pick up a change
 - Assume one user and one run at a time, do not add multi-user handling or guards against concurrent runs
 
@@ -13,16 +15,18 @@ The project is not complete or stable yet, so keep every change aimed at that on
 
 ```
 .
-├── install.sh        Bootstrap install entry point
-├── packages          Official repository package names installed by lib/packages.sh
-├── bin/muen          Update command-line entry point
-├── lib/              Shared helpers and logic sourced by other files
-├── root/             Deployed files laid out as on the machine
-│   ├── boot/         System configs copied over to /boot/ by lib/system.sh
-│   ├── etc/          System configs copied over to /etc/ by lib/system.sh
-│   └── home/user/    User files linked into $HOME by lib/config.sh
-│       └── .config/  User configs deployed to ~/.config/ by lib/config.sh
-└── widgets/          Styled widgets matching a shared theme
+├── install.sh        # Bootstrap install entry point
+├── packages          # Official repository package names installed by lib/packages.sh
+├── bin/muen          # Update command-line entry point
+├── lib/              # Shared helpers and logic sourced by other files
+├── root/             # Deployed files laid out as on the machine
+│   ├── boot/         # System configs copied over to /boot/ by lib/system.sh
+│   ├── etc/          # System configs copied over to /etc/ by lib/system.sh
+│   ├── usr/          # System files copied over to /usr/ by lib/system.sh
+│   └── home/user/    # User files linked into $HOME by lib/config.sh
+│       └── .config/  # User configs deployed to ~/.config/ by lib/config.sh
+├── skills/           # Agentic skills for this project
+└── widgets/          # Styled widgets matching a shared theme
 ```
 
 # Security
